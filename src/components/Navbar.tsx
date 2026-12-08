@@ -397,29 +397,19 @@ export const Navbar: React.FC<NavbarProps> = ({
                       )}
                     </button>
 
-                    <div className="my-1 border-t border-slate-100" />
-
-                    <button
-                      onClick={() => {
-                        setShowAccountMenu(false);
-                        onToggleAdminView();
-                      }}
-                      className="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl hover:bg-blue-50 text-[#0F2544] font-bold cursor-pointer"
-                    >
-                      <LayoutDashboard className="w-4 h-4 text-amber-600" />
-                      {isAdminView ? 'Back to Live Store' : 'Owner Admin Panel'}
-                    </button>
-
                     {loggedInUser && (
-                      <button
-                        onClick={() => {
-                          setShowAccountMenu(false);
-                          onLogout();
-                        }}
-                        className="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl hover:bg-slate-100 text-slate-600 font-semibold cursor-pointer"
-                      >
-                        <LogOut className="w-4 h-4" /> Logout
-                      </button>
+                      <>
+                        <div className="my-1 border-t border-slate-100" />
+                        <button
+                          onClick={() => {
+                            setShowAccountMenu(false);
+                            onLogout();
+                          }}
+                          className="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl hover:bg-slate-100 text-slate-600 font-semibold cursor-pointer"
+                        >
+                          <LogOut className="w-4 h-4" /> Logout
+                        </button>
+                      </>
                     )}
                   </div>
                 </div>

@@ -48,17 +48,9 @@ export const Footer: React.FC<FooterProps> = ({ onSelectCategory, onOpenAdmin })
           <h4 className="font-bold text-white text-sm mb-3">Reader Assurance</h4>
           <ul className="space-y-2 text-xs text-slate-400">
             <li>• 100% Original Prints Only</li>
-            <li>• Cash on Delivery & Instant UPI</li>
+            <li>• Cash on Delivery &amp; Instant UPI</li>
             <li>• Free Delivery above ₹499</li>
             <li>• 7-Day Easy Replacement Policy</li>
-            <li>
-              <button
-                onClick={onOpenAdmin}
-                className="text-sky-300 hover:underline font-semibold cursor-pointer mt-1"
-              >
-                Owner Login (Mr. ArulPandi Admin) →
-              </button>
-            </li>
           </ul>
         </div>
 

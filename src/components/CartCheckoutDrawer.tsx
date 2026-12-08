@@ -469,8 +469,7 @@ export const CartCheckoutDrawer: React.FC<CartCheckoutDrawerProps> = ({
               </p>
             </div>
             <p className="text-xs text-emerald-700 font-semibold">
-              Tip: Switch to &ldquo;Admin Panel (ArulPandi)&rdquo; in the top bar to see this new
-              order live & print its invoice!
+              You can track this order anytime under &ldquo;My Orders&rdquo; in your Account menu.
             </p>
             <div className="flex flex-col w-full gap-2 pt-2">
               <a
