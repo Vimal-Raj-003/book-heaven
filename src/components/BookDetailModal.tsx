@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   X,
   Star,
@@ -50,6 +50,13 @@ export const BookDetailModal: React.FC<BookDetailModalProps> = ({
   const [selectedFormat, setSelectedFormat] = useState(book.formats[0]);
   const [showSampleReader, setShowSampleReader] = useState(initialOpenSample);
   const [samplePageIdx, setSamplePageIdx] = useState(0);
+
+  // Sync format & reader state whenever the user switches to a different book
+  useEffect(() => {
+    setSelectedFormat(book.formats[0]);
+    setShowSampleReader(initialOpenSample);
+    setSamplePageIdx(0);
+  }, [book.id, initialOpenSample, book.formats]);
   const [pincodeInput, setPincodeInput] = useState(userPincode);
   const [deliveryInfo, setDeliveryInfo] = useState<string | null>(
     `Delivery to ${userPincode}: Expected in 2–3 days • COD Available`

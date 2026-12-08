@@ -36,9 +36,11 @@ interface NavbarProps {
   lang: LanguageMode;
   onToggleLang: () => void;
   userPincode: string;
-  loggedInUser: { name: string; phone: string } | null;
+  loggedInUser: { name: string; email: string; phone: string } | null;
   onOpenLogin: () => void;
   onLogout: () => void;
+  onOpenMyOrders: () => void;
+  ordersCount: number;
 }
 
 export const Navbar: React.FC<NavbarProps> = ({
@@ -61,6 +63,8 @@ export const Navbar: React.FC<NavbarProps> = ({
   loggedInUser,
   onOpenLogin,
   onLogout,
+  onOpenMyOrders,
+  ordersCount,
 }) => {
   const [showSuggestions, setShowSuggestions] = useState(false);
   const [showAccountMenu, setShowAccountMenu] = useState(false);
@@ -299,7 +303,8 @@ export const Navbar: React.FC<NavbarProps> = ({
                         <p className="font-extrabold text-sm text-[#0F2544] truncate">
                           {loggedInUser.name}
                         </p>
-                        <p className="text-xs text-slate-500">{loggedInUser.phone}</p>
+                        <p className="text-xs text-slate-600 truncate">{loggedInUser.email}</p>
+                        <p className="text-[11px] text-slate-400">{loggedInUser.phone}</p>
                       </div>
                     ) : (
                       <div className="flex items-center justify-between gap-2">
@@ -359,12 +364,30 @@ export const Navbar: React.FC<NavbarProps> = ({
                     <button
                       onClick={() => {
                         setShowAccountMenu(false);
-                        onOpenCart();
+                        onOpenMyOrders();
                       }}
                       className="w-full flex items-center justify-between px-3 py-2.5 rounded-xl hover:bg-blue-50 text-slate-800 font-semibold cursor-pointer"
                     >
                       <span className="flex items-center gap-2.5">
                         <Package className="w-4 h-4 text-amber-600" />
+                        My Orders
+                      </span>
+                      {ordersCount > 0 && (
+                        <span className="text-xs font-bold bg-slate-100 px-2 py-0.5 rounded-full">
+                          {ordersCount}
+                        </span>
+                      )}
+                    </button>
+
+                    <button
+                      onClick={() => {
+                        setShowAccountMenu(false);
+                        onOpenCart();
+                      }}
+                      className="w-full flex items-center justify-between px-3 py-2.5 rounded-xl hover:bg-blue-50 text-slate-800 font-semibold cursor-pointer"
+                    >
+                      <span className="flex items-center gap-2.5">
+                        <ShoppingCart className="w-4 h-4 text-amber-600" />
                         My Cart
                       </span>
                       {cartCount > 0 && (

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   X,
   Trash2,
@@ -23,6 +23,7 @@ interface CartCheckoutDrawerProps {
   cart: CartItem[];
   books: Book[];
   coupons: Coupon[];
+  loggedInUser: { name: string; email: string; phone: string } | null;
   onUpdateQty: (bookId: string, format: string, delta: number) => void;
   onRemoveItem: (bookId: string, format: string) => void;
   onPlaceOrder: (orderData: {
@@ -43,6 +44,7 @@ export const CartCheckoutDrawer: React.FC<CartCheckoutDrawerProps> = ({
   cart,
   books,
   coupons,
+  loggedInUser,
   onUpdateQty,
   onRemoveItem,
   onPlaceOrder,
@@ -53,13 +55,26 @@ export const CartCheckoutDrawer: React.FC<CartCheckoutDrawerProps> = ({
   const [couponError, setCouponError] = useState('');
 
   // Checkout form state
-  const [customerName, setCustomerName] = useState('');
-  const [phone, setPhone] = useState('');
+  const [customerName, setCustomerName] = useState(loggedInUser?.name || '');
+  const [customerEmail, setCustomerEmail] = useState(loggedInUser?.email || '');
+  const [phone, setPhone] = useState(loggedInUser?.phone || '');
   const [address, setAddress] = useState('');
   const [pincode, setPincode] = useState('600001');
   const [paymentMethod, setPaymentMethod] =
-    useState<Order['paymentMethod']>('UPI (GPay / PhonePe)');
+    useState<Order['paymentMethod']>('Cash on Delivery (COD)');
   const [confirmedOrder, setConfirmedOrder] = useState<Order | null>(null);
+
+  // Fix: Sync step when drawer opens (e.g. Buy Now -> checkout, Cart -> cart) & prefill logged-in user
+  useEffect(() => {
+    if (isOpen) {
+      setStep(initialStep);
+      if (loggedInUser) {
+        setCustomerName((prev) => prev || loggedInUser.name);
+        setCustomerEmail((prev) => prev || loggedInUser.email);
+        setPhone((prev) => prev || loggedInUser.phone);
+      }
+    }
+  }, [isOpen, initialStep, loggedInUser]);
 
   if (!isOpen) return null;
 
@@ -324,6 +339,14 @@ export const CartCheckoutDrawer: React.FC<CartCheckoutDrawerProps> = ({
                   value={customerName}
                   onChange={(e) => setCustomerName(e.target.value)}
                   placeholder="Full Name *"
+                  className="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-amber-400"
+                />
+                <input
+                  type="email"
+                  required
+                  value={customerEmail}
+                  onChange={(e) => setCustomerEmail(e.target.value)}
+                  placeholder="Email ID (for Order Receipt) *"
                   className="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-amber-400"
                 />
                 <input

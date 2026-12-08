@@ -24,7 +24,8 @@ import { CartCheckoutDrawer } from './components/CartCheckoutDrawer';
 import { WishlistDrawer } from './components/WishlistDrawer';
 import { AdminDashboard } from './components/AdminDashboard';
 import { Footer } from './components/Footer';
-import { LoginModal } from './components/LoginModal';
+import { LoginModal, LoggedInUser } from './components/LoginModal';
+import { MyOrdersDrawer } from './components/MyOrdersDrawer';
 
 function loadState<T>(key: string, fallback: T): T {
   try {
@@ -48,10 +49,11 @@ export function App() {
   const [wishlist, setWishlist] = useState<string[]>(() =>
     loadState('bh_wishlist_v4', ['bk-ap-001', 'bk-ap-002'])
   );
-  const [loggedInUser, setLoggedInUser] = useState<{ name: string; phone: string } | null>(() =>
-    loadState('bh_user_v4', null)
+  const [loggedInUser, setLoggedInUser] = useState<LoggedInUser | null>(() =>
+    loadState('bh_user_v5', null)
   );
   const [loginOpen, setLoginOpen] = useState(false);
+  const [ordersDrawerOpen, setOrdersDrawerOpen] = useState(false);
 
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('All');
@@ -90,7 +92,7 @@ export function App() {
   }, [wishlist]);
 
   useEffect(() => {
-    localStorage.setItem('bh_user_v4', JSON.stringify(loggedInUser));
+    localStorage.setItem('bh_user_v5', JSON.stringify(loggedInUser));
   }, [loggedInUser]);
 
   const showToast = (msg: string) => {
@@ -282,6 +284,8 @@ export function App() {
           setLoggedInUser(null);
           showToast('Logged out successfully.');
         }}
+        onOpenMyOrders={() => setOrdersDrawerOpen(true)}
+        ordersCount={orders.length}
       />
 
       <div className="flex-1">
@@ -380,6 +384,7 @@ export function App() {
         cart={cart}
         books={books}
         coupons={coupons}
+        loggedInUser={loggedInUser}
         onUpdateQty={handleUpdateQty}
         onRemoveItem={handleRemoveItem}
         onPlaceOrder={handlePlaceOrder}
@@ -394,6 +399,13 @@ export function App() {
         onToggleWishlist={handleToggleWishlist}
         onQuickAdd={handleQuickAdd}
         onOpenDetail={(book) => setActiveBook({ book, openSample: false })}
+      />
+
+      {/* My Orders Drawer */}
+      <MyOrdersDrawer
+        isOpen={ordersDrawerOpen}
+        onClose={() => setOrdersDrawerOpen(false)}
+        orders={orders}
       />
 
       {/* Login Modal */}
